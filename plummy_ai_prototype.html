@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plummy AI — Creative Studio</title>
+<style>
+:root{--plum:#6b2f68;--plum2:#8d4d89;--pink:#f8dce9;--pink2:#fff0f6;--ink:#342338;--muted:#8d7c8d;--line:#f0dce9;--white:#fff;--bg:#fff9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#f7b9d5,#86528a);display:grid;place-items:center;color:white;font-size:22px;font-weight:800;box-shadow:0 6px 18px #dca5c766}.brand h1{font-size:20px;margin:0;letter-spacing:-.6px}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.7px;margin-top:2px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#b09eaf;font-weight:700;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#786579;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:11px}.nav button.active,.nav button:hover{background:var(--pink2);color:var(--plum)}.nav .ico{font-size:17px;width:20px;text-align:center}
+.side-card{margin-top:auto;background:linear-gradient(145deg,#fff0f6,#f2e4f5);border:1px solid #f1d8e9;border-radius:18px;padding:16px}.side-card b{font-size:13px}.side-card p{font-size:11px;color:#8c718a;line-height:1.5}.side-card button{border:0;background:var(--plum);color:#fff;padding:9px 12px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer}
+main{flex:1;min-width:0;padding:26px 34px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.crumb{font-size:12px;color:#a18da0}.profile{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f1d3e5;color:var(--plum)}
+.page{display:none}.page.active{display:block}.eyebrow{color:var(--plum2);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800}.heading{font-size:clamp(27px,4vw,38px);letter-spacing:-1.3px;margin:9px 0 8px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 25px}
+.hero{background:linear-gradient(115deg,#fbe4ef 0%,#f2e3f5 54%,#e7d7ef 100%);border:1px solid #f0d8e9;border-radius:25px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative}.hero h2{font-size:25px;letter-spacing:-.8px;margin:8px 0}.hero p{font-size:13px;color:#876e86;max-width:430px;line-height:1.6}.hero .spark{font-size:70px;opacity:.82;filter:drop-shadow(0 10px 10px #c48bb555)}
+.btn{border:0;background:var(--plum);color:white;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:750;cursor:pointer;box-shadow:0 6px 16px #6b2f6824}.btn:hover{background:#54234f}.btn.secondary{background:white;color:var(--plum);border:1px solid var(--line);box-shadow:none}.section-head{display:flex;align-items:center;justify-content:space-between;margin:27px 0 14px}.section-head h3{margin:0;font-size:16px;letter-spacing:-.3px}.section-head span{font-size:11px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;cursor:pointer;transition:.15s}.tool:hover{transform:translateY(-2px);box-shadow:0 9px 24px #b987a51a;border-color:#e6bed9}.tool-icon{width:43px;height:43px;border-radius:14px;background:var(--pink2);display:grid;place-items:center;font-size:21px;margin-bottom:13px}.tool h4{margin:0 0 6px;font-size:13px}.tool p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.content-card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}.content-card h3{font-size:15px;margin:0 0 8px}.content-card p{font-size:12px;color:var(--muted);line-height:1.6}
+label{display:block;font-size:12px;font-weight:700;margin:16px 0 8px}textarea,input,select{width:100%;border:1px solid var(--line);background:#fffafd;border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-size:13px;outline:none}textarea{min-height:115px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:#c58ab8}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.output{border:1px dashed #e5c7dd;border-radius:15px;background:#fff8fc;padding:18px;margin-top:16px;color:#9a7e98;font-size:12px;min-height:70px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gallery-tile{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg,#f9dce9,#e8d8f0);display:grid;place-items:center;font-size:28px;border:1px solid #efd8e8}.notice{font-size:11px;color:#9a8197;margin-top:12px}
+@media(max-width:850px){.sidebar{width:75px;padding:20px 9px}.brand{justify-content:center;padding:0}.brand h1,.brand small,.nav-label,.nav button span:not(.ico),.side-card{display:none}.nav button{justify-content:center;padding:13px}.nav .ico{width:auto}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:22px 18px}}
+@media(max-width:540px){.tools,.gallery,.form-row{grid-template-columns:1fr}.hero{padding:22px}.hero .spark{font-size:45px}.topbar{margin-bottom:20px}.heading{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><h1>Plummy AI</h1><small>CREATIVE STUDIO</small></div></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span><span>Dashboard</span></button>
+    <button data-page="character"><span class="ico">♙</span><span>Character Studio</span></button>
+    <button data-page="image"><span class="ico">✧</span><span>AI Image Studio</span></button>
+    <button data-page="video"><span class="ico">▶</span><span>AI Video Studio</span></button>
+    <button data-page="ugc"><span class="ico">♡</span><span>UGC Creator</span></button>
+    <button data-page="prompt"><span class="ico">✎</span><span>Prompt Master</span></button>
+    <button data-page="gallery"><span class="ico">▦</span><span>My Creations</span></button>
+  </nav></div>
+  <div class="side-card"><b>✨ Your creative era</b><p>Bring your ideas to life with Plummy AI.</p><button data-go="prompt">Create a prompt</button></div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">Plummy AI <span style="color:#d6b8d0">/</span> <span id="crumb">Dashboard</span></div><div class="profile"><div class="avatar">P</div>My Studio</div></div>
+  <section class="page active" id="dashboard">
+    <div class="eyebrow">YOUR CREATIVE SPACE</div><h2 class="heading">Hey, creator! <span style="color:#b76aa5">♡</span></h2><p class="sub">A little imagination goes a long way. What are we creating today?</p>
+    <div class="hero"><div><div class="eyebrow">WELCOME TO PLUMMY</div><h2>Your ideas, brought to life.</h2><p>Create dreamy visuals, consistent AI characters, and scroll-stopping video concepts — all in one creative space.</p><button class="btn" data-go="character">Start creating&nbsp; →</button></div><div class="spark">✦</div></div>
+    <div class="section-head"><h3>Explore your studios</h3><span>Choose a creative tool</span></div>
+    <div class="tools">
+      <div class="tool" data-go="character"><div class="tool-icon">♙</div><h4>Character Studio</h4><p>Design a realistic character blueprint and define their look.</p></div>
+      <div class="tool" data-go="image"><div class="tool-icon">✧</div><h4>AI Image Studio</h4><p>Dream up beautiful images from a text prompt.</p></div>
+      <div class="tool" data-go="video"><div class="tool-icon">▶</div><h4>AI Video Studio</h4><p>Plan image-to-video and cinematic motion concepts.</p></div>
+      <div class="tool" data-go="ugc"><div class="tool-icon">♡</div><h4>UGC Creator</h4><p>Build product ads, skincare, and unboxing concepts.</p></div>
+      <div class="tool" data-go="prompt"><div class="tool-icon">✎</div><h4>Prompt Master</h4><p>Turn a simple idea into a detailed creative prompt.</p></div>
+      <div class="tool" data-go="gallery"><div class="tool-icon">▦</div><h4>My Creations</h4><p>Your creative gallery space, ready for generated work.</p></div>
+    </div>
+  </section>
+  <section class="page" id="character"><div class="eyebrow">CHARACTER DESIGN</div><h2 class="heading">Character Studio</h2><p class="sub">Build a detailed blueprint for your own consistent, realistic AI character.</p>
+    <div class="content-card"><h3>Character blueprint</h3><p>Describe the character's appearance. This prototype saves a prompt draft in the page only.</p><label>Character name</label><input id="charname" placeholder="e.g. Jay"><label>Appearance and identity details</label><textarea id="charprompt" placeholder="Face shape, skin tone, eyes, hairstyle, body type, wardrobe, signature details…"></textarea><button class="btn" onclick="draft('charprompt','characterout','Character blueprint')">Create blueprint draft</button><div class="output" id="characterout">Your blueprint draft will appear here.</div></div>
+  </section>
+  <section class="page" id="image"><div class="eyebrow">VISUAL GENERATION</div><h2 class="heading">AI Image Studio</h2><p class="sub">Write the scene you imagine and shape a detailed image prompt.</p>
+    <div class="content-card"><h3>Image prompt</h3><label>Describe your image</label><textarea id="imageprompt" placeholder="A realistic beauty campaign, soft studio lighting, elegant composition…"></textarea><div class="form-row"><div><label>Visual style</label><select id="imagestyle"><option>Photorealistic</option><option>Cinematic</option><option>Editorial beauty</option><option>Soft lifestyle</option><option>3D illustration</option></select></div><div><label>Aspect ratio</label><select id="ratio"><option>9:16 — Vertical</option><option>1:1 — Square</option><option>16:9 — Landscape</option><option>4:5 — Portrait</option></select></div></div><button class="btn" onclick="draft('imageprompt','imageout','Image prompt')">Refine prompt ✨</button><div class="output" id="imageout">Prompt draft will appear here. Image generation requires connecting an AI model.</div></div>
+  </section>
+  <section class="page" id="video"><div class="eyebrow">MOTION & STORY</div><h2 class="heading">AI Video Studio</h2><p class="sub">Plan a cinematic clip with subject, action, and camera movement.</p>
+    <div class="content-card"><h3>Video concept</h3><label>Describe the scene and action</label><textarea id="videoprompt" placeholder="My character opens a skincare package, smiles at camera, then applies the product…"></textarea><div class="form-row"><div><label>Camera movement</label><select id="camera"><option>Slow cinematic push-in</option><option>Static locked-off shot</option><option>Gentle pan</option><option>Handheld lifestyle</option><option>Orbit around subject</option></select></div><div><label>Clip length</label><select id="duration"><option>5 seconds</option><option>8 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div></div><button class="btn" onclick="draft('videoprompt','videoout','Video prompt')">Build video prompt ✨</button><div class="output" id="videoout">Video prompt draft will appear here. Video generation requires connecting an AI model.</div></div>
+  </section>
+  <section class="page" id="ugc"><div class="eyebrow">CREATOR CONTENT</div><h2 class="heading">UGC Creator</h2><p class="sub">Shape a natural, engaging product-content concept.</p>
+    <div class="content-card"><h3>UGC campaign brief</h3><label>Product</label><input id="product" placeholder="e.g. hydrating face serum"><div class="form-row"><div><label>Content type</label><select id="ugctype"><option>Skincare routine</option><option>Unboxing</option><option>Product review</option><option>Get ready with me</option><option>Product showcase</option></select></div><div><label>Vibe</label><select id="ugcstyle"><option>Warm and authentic</option><option>Luxury beauty</option><option>Playful and bubbly</option><option>Clean and minimal</option></select></div></div><label>Key talking points</label><textarea id="talking" placeholder="What should the creator mention?"></textarea><button class="btn" onclick="ugcDraft()">Create UGC brief ✨</button><div class="output" id="ugcoutput">Your UGC brief will appear here.</div></div>
+  </section>
+  <section class="page" id="prompt"><div class="eyebrow">PROMPT ENGINEERING</div><h2 class="heading">Prompt Master</h2><p class="sub">Turn a short idea into a structured, detailed prompt.</p>
+    <div class="content-card"><h3>Prompt builder</h3><label>Your idea</label><textarea id="promptinput" placeholder="A realistic AI influencer filming a luxury skincare unboxing…"></textarea><div class="form-row"><div><label>Use case</label><select id="usecase"><option>AI image</option><option>AI video</option><option>UGC advertisement</option><option>Character reference sheet</option></select></div><div><label>Detail level</label><select id="detail"><option>Detailed</option><option>Highly detailed</option><option>Concise</option></select></div></div><button class="btn" onclick="promptDraft()">Build prompt ✨</button><div class="output" id="promptout">Your refined prompt will appear here.</div></div>
+  </section>
+  <section class="page" id="gallery"><div class="eyebrow">YOUR LIBRARY</div><h2 class="heading">My Creations</h2><p class="sub">A home for your generated images, videos, and saved character blueprints.</p><div class="content-card"><h3>Gallery preview</h3><div class="gallery"><div class="gallery-tile">✧</div><div class="gallery-tile">♡</div><div class="gallery-tile">▶</div></div><p>These are placeholder tiles. Persistent uploads and generated assets can be added when we connect storage and AI services.</p></div></section>
+</main>
+</div>
+<script>
+const labels={dashboard:"Dashboard",character:"Character Studio",image:"AI Image Studio",video:"AI Video Studio",ugc:"UGC Creator",prompt:"Prompt Master",gallery:"My Creations"};
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent=labels[id]||id;window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+function draft(input,out,title){let val=document.getElementById(input).value.trim();if(!val){document.getElementById(out).textContent="Add your idea above first ✨";return;}document.getElementById(out).textContent=title+": "+val+" — polished with realistic detail, coherent composition, soft pink/plum brand mood where suitable, and clear visual direction."; }
+function promptDraft(){let idea=document.getElementById("promptinput").value.trim();if(!idea){document.getElementById("promptout").textContent="Add your idea above first ✨";return;}let use=document.getElementById("usecase").value,detail=document.getElementById("detail").value;document.getElementById("promptout").textContent=detail+" "+use+" prompt: "+idea+". Include clear subject details, environment, lighting, composition, camera perspective, mood, and consistent visual styling. Avoid unintended changes to identity or key details."; }
+function ugcDraft(){let product=document.getElementById("product").value.trim(),type=document.getElementById("ugctype").value,vibe=document.getElementById("ugcstyle").value,talk=document.getElementById("talking").value.trim();if(!product){document.getElementById("ugcoutput").textContent="Add a product name first ✨";return;}document.getElementById("ugcoutput").textContent="UGC campaign: "+type+" for "+product+". Tone: "+vibe+". Creator presents the product naturally with a relatable opening, clear product showcase, talking points: "+(talk||"highlight product features honestly")+", and a friendly closing call-to-action. Keep claims truthful and avoid unsupported benefits."; }
+</script>
+</body>
+</html>
